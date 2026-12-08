@@ -17,12 +17,12 @@ export function PageHeader({
     <div className={className}>
       <h1
         id={titleId}
-        className="text-2xl font-bold tracking-tight text-primary sm:text-3xl"
+        className="text-xl font-bold tracking-tight text-primary sm:text-3xl"
       >
         {title}
       </h1>
       {description != null && (
-        <p className="mt-1 text-sm text-text-muted">{description}</p>
+        <p className="mt-1 max-w-prose text-sm text-text-muted">{description}</p>
       )}
     </div>
   )

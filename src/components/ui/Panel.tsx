@@ -17,7 +17,7 @@ export function Panel({
 }: PanelProps) {
   return (
     <section
-      className={`rounded-2xl border border-border bg-surface p-4 shadow-[0_0.5rem_1.5rem_rgb(16_63_54_/_4%)] sm:p-5 ${className}`}
+      className={`min-w-0 rounded-2xl border border-border bg-surface p-4 shadow-[0_0.5rem_1.5rem_rgb(16_63_54_/_4%)] sm:p-5 ${className}`}
       aria-labelledby={titleId}
     >
       {title != null && (

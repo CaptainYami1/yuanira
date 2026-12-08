@@ -83,28 +83,37 @@ const recentOrders: RecentOrder[] = [
 
 export default function Overview() {
   return (
-    <section className="grid gap-4 sm:gap-5" aria-labelledby="Overview-title">
+    <section className="grid min-w-0 w-full gap-4 sm:gap-5" aria-labelledby="Overview-title">
       <PageHeader
         titleId="Overview-title"
         title="Operations overview"
         description="Monitor exchange activity and resolve the desk's priority queues."
+        className="min-w-0"
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {metrics.map((metric) => (
           <StatCard key={metric.label} {...metric} />
         ))}
       </div>
 
-      <Panel title="Priority queues" titleId="priority-queues-title">
-        <div className="grid gap-3 lg:grid-cols-3">
+      <Panel
+        title="Priority queues"
+        titleId="priority-queues-title"
+        className="min-w-0 overflow-hidden"
+      >
+        <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {queues.map((queue) => (
             <PriorityQueueCard key={queue.title} {...queue} />
           ))}
         </div>
       </Panel>
 
-      <Panel title="Recent orders" titleId="recent-orders-title">
+      <Panel
+        title="Recent orders"
+        titleId="recent-orders-title"
+        className="min-w-0 overflow-hidden"
+      >
         <RecentOrdersTable orders={recentOrders} />
       </Panel>
     </section>
