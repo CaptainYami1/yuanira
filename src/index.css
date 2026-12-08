@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@custom-variant short (@media (max-height: 640px));
+@custom-variant short-wide (@media (max-height: 600px) and (min-width: 560px));
+@custom-variant short-narrow (@media (max-height: 650px) and (width < 560px));
+
+:root {
+  font-family: 'Poppins', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@theme static {
+  /* Brand and actions */
+  --color-primary: #103f36;       /* Sidebar, primary buttons, active filters */
+  --color-on-primary: #f6f3ec;    /* Text on primary buttons */
+  --color-secondary: #eaf4ee;     /* Secondary button background */
+  --color-on-secondary: #103f36;  /* Secondary button text */
+  --color-accent: #8fc8aa;        /* Logo accent and highlights on dark green */
+
+  /* Layout */
+  --color-background: #f4f7f5;    /* Dashboard canvas */
+  --color-surface: #ffffff;       /* Cards, tables, header */
+  --color-surface-soft: #f3f9f5;  /* Queue panels and checklists */
+  --color-border: #e0e9e3;
+  --color-text: #1a2c25;
+  --color-text-muted: #566a60;
+
+  /* Status badges: text / background */
+  --color-success: #17654e;
+  --color-success-bg: #e5f4ee;
+  --color-warning: #8a5b16;
+  --color-warning-bg: #f8efdc;
+  --color-info: #1f4f73;
+  --color-info-bg: #e7f0f6;
+  --color-danger: #9d2c2c;
+  --color-danger-bg: #fbeaea;
+}
+
+html {
+  /* --app-zoom: 0.8; */
+  zoom: var(--app-zoom);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
